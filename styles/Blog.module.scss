@@ -1,0 +1,156 @@
+.wrapper {
+    padding-top: 10vh;
+
+    h1 {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    :global(.medium-feed-link) {
+        display: none;
+    }
+
+    :global(.post-date) {
+        // border: 1px solid var(--divider);
+    }
+
+
+    :global(.post-title) {
+        display: block;
+        font-size: 1.8rem;
+        font-weight: 700;
+        min-height: 55px;
+
+    }
+
+    :global(.author) {
+        font-size: 1.6rem;
+        font-weight: 500;
+
+    }
+
+    :global(.excerpt) {
+        font-size: 1.2rem;
+
+    }
+
+    :global(.read-more) {
+        min-height: max-content;
+        padding: 20px 0;
+
+        .readMore {
+            padding: 10px 20px;
+            background: var(--pink);
+            border-radius: 30px;
+            color: white;
+            font-weight: 500;
+            font-size: 1.2rem;
+        }
+
+    }
+
+    :global(#post-container) {
+        h1 {
+            font-size: 3.6rem;
+            font-family: 'playfair display', Sans-serif;
+
+        }
+
+        a {
+            text-decoration: underline;
+        }
+
+        :global(.post-author) {
+            font-size: 1.3rem;
+        }
+
+        h4 {
+            font-size: 2rem;
+            font-weight: 500;
+        }
+
+        h3 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            padding-top: 40px;
+        }
+
+        p {
+            font-size: 2rem;
+            padding-top: 40px;
+        }
+
+        ul {
+            padding-top: 40px;
+            margin-left: 30px;
+
+            li {
+                font-size: 2rem;
+            }
+        }
+
+        figure {
+            margin-top: 40px;
+        }
+
+        figcaption {
+            text-align: center;
+            margin: 15px 0;
+            font-size: 1.4rem;
+            color: var(--gray);
+        }
+
+        blockquote {
+            color: var(--soft-text);
+            font-size: 2.1rem;
+            font-style: italic;
+            border-left: 3px solid var(--text);
+            padding-left: 20px;
+            margin-top: 40px;
+        }
+
+        pre {
+            padding-top: 40px;
+            font-size: 1.4rem;
+        }
+
+        :global(.rtb-pagination-container) {
+            margin-top: 30px;
+
+            a {
+                font-size: 1.4rem;
+            }
+
+            :global(.pager) {
+                font-size: 1.4rem;
+                background-color: var(--bg-alt);
+                color: var(--text-alt);
+                padding: 10px;
+                text-decoration: none;
+            }
+
+            :global(.source-link) {
+                font-weight: 500;
+                display: flex;
+                justify-content: center;
+
+                a {
+                    color: var(--pink);
+                    font-size: 1.6rem;
+
+                }
+
+            }
+        }
+    }
+
+}
+
+@media only screen and (max-width: 768px) {
+    .wrapper {
+        :global(.post-title) {
+            min-height: auto;
+
+        }
+    }
+}

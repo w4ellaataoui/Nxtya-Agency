@@ -1,0 +1,281 @@
+.hero {
+
+    >div {
+        min-height: auto;
+
+        :global(.introduction) {
+            button {
+                margin-top: 40px;
+            }
+        }
+
+        :global(.heroImg) {
+            img {
+                filter: brightness(100%) contrast(100%) saturate(110%) blur(0) hue-rotate(0deg);
+
+            }
+        }
+
+
+    }
+}
+
+.performance {
+    background-color: transparent;
+    background-image: linear-gradient(180deg, #FFFFFF0F 0%, #A290960F 100%);
+
+    :global(.title) {
+        span {
+            display: block;
+            color: var(--text);
+            border-bottom: 1px solid var(--divider);
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-weight: 700;
+            letter-spacing: -.04em;
+        }
+    }
+}
+
+.architecture {
+    display: flex;
+    gap: 10%;
+    padding-top: 5vh;
+    padding-bottom: 5vh;
+
+    .img {
+        position: relative;
+        width: 60%;
+        min-height: 40vh;
+
+        img {
+            object-fit: contain;
+        }
+
+
+    }
+
+    .insights {
+        width: 40%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        :global(.title) {
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        >div {
+            h2 {
+                font-size: 1.7rem;
+                line-height: 1.35;
+
+                >* {
+                    font-weight: 500;
+                }
+            }
+
+            :global(.chakra-accordion__item) {
+                margin: 10px 0;
+                color: var(--text-black);
+
+                :global(.chakra-collapse) {
+                    font-size: 1.6rem;
+                    color: var(--text-black);
+                }
+
+                :global(.chakra-accordion__button) {
+                    padding-left: 0;
+                }
+
+            }
+
+            div {
+                border: none;
+            }
+        }
+
+        svg {
+            fill: var(--text);
+            width: 1.5rem;
+            height: 1.5rem;
+            margin-right: 10px;
+
+        }
+    }
+
+}
+
+.stackIOS {
+    background-color: #9690a20f;
+    padding-top: 5vh;
+    padding-bottom: 5vh;
+
+    h1 {
+        font-family: 'Playfair Display', serif;
+        color: var(--title);
+        padding-bottom: 20px;
+        font-size: 2.8rem;
+        letter-spacing: -.03em;
+    }
+
+    .stackWrapper {
+        display: flex;
+        gap: 40px;
+        margin: 40px 0;
+
+        .stack {
+            width: 16.666%;
+
+            .stackLogo {
+                width: 100%;
+                height: 55px;
+                position: relative;
+
+                img {
+                    object-fit: contain;
+                    transition: all 0.2s ease-in-out;
+                }
+
+                &:hover {
+                    img {
+                        scale: 1.1;
+                    }
+                }
+            }
+        }
+
+    }
+
+}
+
+.contact {
+    padding-bottom: 20px;
+
+    >div {
+        .wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 1px solid var(--gray);
+            padding-bottom: 5vh;
+
+            :global(.title) {
+                width: 50%;
+
+                h1 {
+                    font-size: 3.6rem;
+                    font-weight: 700;
+                }
+
+            }
+
+            button {
+                background: #a8dadc;
+                color: var(--dark-blue);
+                font-size: 1.6rem;
+
+                svg {
+                    * {
+                        stroke: var(--dark-blue);
+                    }
+                }
+
+                &:hover {
+                    background-color: #f1faee;
+                    color: var(--dark-blue);
+
+                }
+            }
+
+        }
+    }
+}
+
+
+@media only screen and (max-width: 1300px) {
+    .hero {
+        :global(.introduction) {
+            h1 {
+                font-size: 4.5rem;
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: 1024px) {
+    .hero {
+        >div {
+            padding-top: 15vh;
+
+            br {
+                display: none;
+            }
+        }
+
+    }
+}
+
+@media only screen and (max-width: 768px) {
+
+    .architecture {
+        flex-direction: column;
+        gap: 30px;
+
+        .img {
+            width: 100%;
+
+        }
+
+        .insights {
+            width: 100%;
+        }
+    }
+
+    .stackIOS {
+        .stackWrapper {
+            flex-wrap: wrap;
+            justify-content: center;
+
+            .stack {
+                width: 40%;
+
+                .stackLogo {
+                    height: 65px;
+                }
+            }
+        }
+    }
+
+    .contact {
+
+        padding-bottom: 20px;
+
+        >div {
+            .wrapper {
+                :global(.title) {
+
+                    width: 100%;
+                }
+            }
+        }
+    }
+
+
+}
+
+html[data-theme="dark"] {
+    .stackIOS {
+        img {
+            filter: invert(1) brightness(1.5);
+
+        }
+    }
+}

@@ -1,0 +1,244 @@
+.hero {
+    background-color: transparent;
+    background-image: linear-gradient(0deg, #D0F3FF00 0%, #83D7F97D 100%);
+
+    >div {
+        flex-direction: column;
+        gap: 20px;
+        padding-top: 0;
+
+        >div {
+            display: flex;
+        }
+
+        .fullWidth {
+            font-size: 1.6rem;
+            margin: 20px 0;
+            color: var(--text);
+
+            border-bottom: 1px solid var(--divider);
+
+            button {
+                font-size: 1.6rem;
+                margin: 20px 0;
+            }
+        }
+
+        .numberOfCollaborators {
+            display: block;
+
+            .statTitle {
+                display: flex;
+                align-items: flex-end;
+
+                .number {
+                    display: flex;
+                    align-items: flex-end;
+                    gap: 10px;
+                    font-family: 'Playfair Display', serif;
+                    font-size: 6.6rem;
+                    font-weight: bold;
+                    min-width: 190px;
+
+                    .plus {
+                        align-self: center;
+                    }
+
+
+                }
+            }
+
+
+            .statName {
+                font-size: 1.8rem;
+                font-weight: bold;
+            }
+        }
+    }
+
+    :global(.introduction) {
+        padding-top: 50px;
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 6.2rem;
+        }
+
+        p {
+            font-size: 1.6rem;
+        }
+    }
+
+    :global(.heroImg) {
+
+        img {
+            filter: brightness(109%) contrast(113%) saturate(107%) blur(0) hue-rotate(0deg);
+
+        }
+    }
+
+
+
+
+
+}
+
+.conception {
+    padding-top: 30px;
+
+    .title {
+        color: var(--text-alt);
+        font-family: playfair display, Sans-serif;
+        font-size: 3rem;
+        font-weight: 900;
+        letter-spacing: 1px;
+        text-align: center;
+    }
+
+    >p {
+        font-size: 1.6rem;
+        text-align: center;
+        padding: 15px 0;
+    }
+
+    .paragraphsWrapper {
+        display: flex;
+        margin: 30px 0;
+        gap: 30px;
+        padding: 20px 0;
+
+        >div {
+            margin: 20px;
+            padding-top: 15px;
+            width: 33.33%;
+            border-top: 1px solid var(--text-alt);
+
+
+            h2 {
+                color: var(--text-alt);
+                font-size: 2.4rem;
+                font-weight: 700;
+                letter-spacing: -.035em;
+                line-height: 1.15;
+                margin-bottom: 15px;
+            }
+
+            p {
+                font-size: 1.6rem;
+                text-align: justify;
+            }
+
+
+        }
+
+    }
+
+}
+
+.forWho {
+    h1 {
+        color: var(--title);
+        font-family: playfair display, Sans-serif;
+        font-size: 3rem;
+        font-weight: 900;
+        letter-spacing: 1px;
+    }
+
+    p {
+        font-size: 1.6rem;
+        padding-top: 16px;
+
+        br {
+            height: 15px;
+        }
+    }
+
+}
+
+.contactUs {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 0;
+    border-bottom: 1px solid var(--divider);
+
+    :global(.chakra-button) {
+        svg {
+            fill: var(--text-alt);
+        }
+
+    }
+
+}
+
+
+
+@media only screen and (max-width: 1024px) {
+
+    .hero {
+        :global(.introduction) {
+            h1 {
+                font-size: 4rem;
+            }
+        }
+    }
+
+    .conception {
+        .paragraphsWrapper {
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+
+            >div {
+                width: 45%;
+                margin: 10px;
+            }
+        }
+    }
+
+}
+
+@media only screen and (max-width: 768px) {
+    .hero {
+        >div {
+            gap: 0;
+
+            .fullWidth {
+                margin: 0;
+
+                button {
+                    width: 100%;
+                }
+            }
+
+            >div {
+                flex-direction: column;
+                align-items: center;
+                padding-bottom: 0;
+                padding-top: 20%;
+            }
+
+        }
+
+
+        :global(.heroImg) {
+            max-height: 300px;
+        }
+    }
+
+    .contactUs {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .conception {
+        .paragraphsWrapper {
+            gap: 30px;
+
+            >div {
+                width: 100%;
+            }
+        }
+    }
+}

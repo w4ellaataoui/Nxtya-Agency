@@ -1,0 +1,280 @@
+.wrapper {
+    background-color: var(--bg-gray);
+    padding-top: 15vh;
+
+    .heading {
+        color: var(--title);
+        font-family: 'playfair display', Sans-serif;
+        font-size: 6rem;
+        font-weight: 700;
+
+
+    }
+
+    .twoColumns {
+        display: flex;
+        gap: 40px;
+
+        .cta {
+            width: 30%;
+
+            h2 {
+                font-size: 3.2rem;
+                font-weight: 700;
+                line-height: 38px;
+                margin-bottom: 20px;
+
+                span {
+                    @extend h2;
+                    display: inline;
+                }
+            }
+
+            p {
+                font-size: 1.6rem;
+            }
+
+            a {
+                display: block;
+                font-size: 1.6rem;
+                text-decoration: underline;
+                margin: 15px 0;
+            }
+
+            span {
+                display: block;
+                font-weight: 700;
+                font-size: 1.6rem;
+                margin: 15px 0;
+            }
+        }
+
+        .formWrapper {
+            width: 70%;
+
+            form {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 50px 25px;
+
+                .inputWrapper {
+                    display: flex;
+                    flex-direction: column;
+                    width: 31%;
+
+                    label {
+                        font-size: 1.4rem;
+                        font-weight: 500;
+                    }
+
+                    input,
+                    select,
+                    textarea {
+                        height: 50px;
+                        font-size: 1.6rem;
+                        padding: 0 15px;
+                        outline: none;
+                        border: none;
+                        border-radius: .35rem;
+                        background-color: rgba(150, 144, 162, .08);
+
+                        &.error {
+                            @extend input;
+                            box-shadow: 0 0 0 0.3125rem rgb(220 40 40 / 20%);
+
+                        }
+                    }
+
+                    select {
+                        color: #718096;
+                        border-right: 15px solid transparent;
+                    }
+
+                    textarea {
+                        height: 160px;
+                        padding: 15px;
+                        resize: vertical;
+
+                    }
+
+
+
+                    &--fullwidth {
+                        @extend .inputWrapper;
+                        width: 100%;
+                    }
+                }
+
+                .result {
+                    width: 100%;
+                    font-size: 1.8rem;
+                    color: #1AA84D;
+                    font-weight: 500;
+                }
+
+                .resultError {
+                    width: 100%;
+                    font-size: 1.8rem;
+                    color: rgb(220 40 40);
+                }
+
+                .errorMsg {
+                    width: 100%;
+                    font-size: 1.4rem;
+                    color: rgb(220 40 40);
+                    margin-bottom: -20px;
+                }
+
+                button {
+                    font-weight: 500;
+                    margin-top: 10px;
+
+                    &:disabled {
+                        cursor: not-allowed;
+                    }
+                }
+            }
+        }
+    }
+
+}
+
+.map {
+    height: 500px;
+    padding: 0;
+}
+
+.portfolio {
+    padding-bottom: 20px;
+    background: #01121E;
+
+    >div {
+        .sectionWrapper {
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 1px solid var(--gray);
+            padding-bottom: 5vh;
+
+            :global(.title) {
+                width: 50%;
+
+                h1 {
+                    font-size: 3.6rem;
+                }
+
+            }
+
+            :global(.chakra-button) {
+                svg {
+                    * {
+                        stroke: #01192ccc;
+                    }
+                }
+
+            }
+
+            button {
+                background: #f1faee;
+                color: #01192ccc;
+                font-weight: 700;
+                font-size: 1.6rem;
+
+                &:hover {
+                    background: var(--pink);
+                    color: white;
+
+                    svg {
+                        * {
+                            stroke: white;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: 1280px) {
+    .wrapper {
+        .twoColumns {
+            .formWrapper {
+                form {
+                    .inputWrapper {
+                        width: 47%;
+
+                        &--fullwidth {
+                            width: 100%;
+                        }
+                    }
+
+                }
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: 1024px) {
+    .wrapper {
+        .twoColumns {
+            flex-direction: column;
+
+            .cta {
+                width: 100%;
+            }
+
+            .formWrapper {
+                width: 100%;
+
+                form {
+                    .inputWrapper {
+                        width: 47%;
+
+                        &--fullwidth {
+                            width: 100%;
+                        }
+                    }
+
+                }
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: 768px) {
+    .wrapper {
+        .twoColumns {
+            .formWrapper {
+                form {
+                    gap: 20px;
+
+                    .inputWrapper {
+                        width: 100%
+                    }
+
+                    :global(.g-recaptcha) {
+                        margin-bottom: 0 !important;
+                    }
+
+                }
+            }
+        }
+
+        .portfolio {
+
+            padding-bottom: 20px;
+
+            >div {
+                .sectionWrapper {
+                    :global(.title) {
+
+                        width: 100%;
+                    }
+                }
+            }
+        }
+    }
+}

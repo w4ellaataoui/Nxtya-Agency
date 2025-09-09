@@ -1,0 +1,206 @@
+.portfolioWrapper {
+    min-height: 100vh;
+    background: radial-gradient(circle, rgba(168, 218, 220, .75) 0%, rgba(255, 233, 68, 0) 50%);
+    padding: 13vh 0;
+    z-index: 1;
+
+    .projects {
+        display: flex;
+        min-height: 87vh;
+        align-items: flex-end;
+        gap: 0.5vw;
+        overflow-x: auto;
+        overflow-y: hidden;
+        z-index: 1;
+
+
+        .project {
+            cursor: pointer;
+            z-index: 1;
+
+            .count {
+                font-size: 1.6rem;
+                font-weight: 500;
+                writing-mode: tb-rl;
+                transform: rotate(-180deg);
+                opacity: 0.65;
+            }
+
+            h1 {
+                font-family: "Playfair Display", Sans-serif;
+                font-size: 5.2vw;
+                font-weight: 700;
+                letter-spacing: -.04em;
+                line-height: 1.05;
+                writing-mode: tb-rl;
+                transform: rotate(-180deg);
+
+            }
+
+
+
+            &:hover {
+                h1 {
+                    -webkit-text-stroke: 1px currentColor;
+                    -webkit-text-fill-color: transparent;
+                }
+            }
+        }
+
+        &::-webkit-scrollbar-track {
+            background-color: transparent;
+            // border-radius: 10px;
+        }
+
+        &::-webkit-scrollbar {
+            width: 20px;
+            padding: 0;
+            // max-width: min-content;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background-color: #d6dee1;
+            border-radius: 20px;
+            border: 6px solid transparent;
+            background-clip: content-box;
+
+            &:hover {
+                background-color: #a8bbbf;
+            }
+        }
+    }
+
+    .floatingThumb {
+        position: absolute;
+        visibility: hidden;
+        opacity: 0;
+        left: 0;
+        top: 0;
+        width: 350px;
+        height: 200px;
+        z-index: 9999;
+        transition: visiblity 0.3s ease-in, opacity 0.4s ease-in-out;
+
+        img {
+            border-radius: 8px;
+        }
+    }
+
+}
+
+.contact {
+    padding-bottom: 20px;
+
+    >div {
+        .wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 1px solid var(--gray);
+            padding-bottom: 5vh;
+
+            :global(.title) {
+                width: 50%;
+
+                h1 {
+                    font-size: 3.6rem;
+                    font-weight: 700;
+                }
+
+            }
+
+            button {
+                background: #a8dadc;
+                color: var(--dark-blue);
+                font-size: 1.6rem;
+
+                svg {
+                    * {
+                        stroke: var(--dark-blue);
+                    }
+                }
+
+                &:hover {
+                    background-color: #f1faee;
+                    color: var(--dark-blue);
+
+                }
+            }
+
+        }
+    }
+}
+
+
+@media only screen and (max-width: 1024px) {
+    .portfolioWrapper {
+        .projects {
+            .project {
+                h1 {
+                    font-size: 6vw;
+                }
+
+
+            }
+        }
+
+        .floatingThumb {
+            width: 250px;
+            height: 150px;
+        }
+    }
+
+}
+
+@media only screen and (max-width: 768px) {
+    .portfolioWrapper {
+        position: relative;
+        overflow: hidden;
+
+        .projects {
+            min-height: auto;
+        }
+
+        .floatingThumb {
+            display: none;
+        }
+    }
+
+    .contact {
+        padding-bottom: 20px;
+
+        >div {
+            .wrapper {
+                :global(.title) {
+
+                    width: 100%;
+                }
+            }
+        }
+    }
+
+    .portfolioWrapper {
+        .projects {
+            flex-direction: column;
+            align-items: flex-start;
+            overflow-x: initial;
+
+            .project {
+
+                h1 {
+                    writing-mode: initial;
+                    transform: rotate(0);
+                    font-size: 10vw;
+                }
+
+                .count {
+                    writing-mode: initial;
+                    transform: rotate(0);
+                }
+
+            }
+        }
+    }
+}

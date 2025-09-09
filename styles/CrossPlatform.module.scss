@@ -1,0 +1,193 @@
+.hero {
+    background-color: transparent;
+    background-image: linear-gradient(180deg, #A8DADC85 0%, #FFFFFF00 100%);
+
+    >div {
+        min-height: auto;
+        padding-top: 5vh;
+
+        :global(.introduction) {
+            button {
+                margin-top: 40px;
+            }
+        }
+
+    }
+}
+
+.whyReactNative {
+    display: flex;
+    gap: 10%;
+
+    .img {
+        position: relative;
+        width: 50%;
+        min-height: 40vh;
+
+        img {
+            object-fit: contain;
+        }
+
+
+    }
+
+    .insights {
+        width: 50%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        :global(.title) {
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        >div {
+            h2 {
+                font-size: 1.7rem;
+                line-height: 1.35;
+
+                >* {
+                    font-weight: bold;
+                }
+            }
+
+            :global(.chakra-accordion__item) {
+                margin: 10px 0;
+                color: var(--text-black);
+
+                :global(.chakra-collapse) {
+                    font-size: 1.6rem;
+                    color: var(--text-black);
+                }
+
+                :global(.chakra-accordion__button) {
+                    padding-left: 0;
+                }
+
+            }
+
+            div {
+                border: none;
+            }
+        }
+
+        svg {
+            fill: var(--text);
+            width: 2rem;
+            height: 2rem;
+            margin-right: 10px;
+
+        }
+    }
+
+}
+
+.companies {
+    display: flex;
+    justify-content: space-between;
+    padding: 5vh 20px;
+
+    >div {
+        width: 33.33%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+    }
+
+    h1 {
+        font-size: 3.6rem;
+        font-weight: 700;
+        color: var(--title);
+        font-family: 'playfair display', Sans-serif;
+
+
+    }
+
+    img {
+        height: 50px;
+        width: 100px;
+    }
+}
+
+.showcase {
+    background: var(--bg-gray);
+
+    :global(.title) {
+        span {
+            color: var(--text);
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            margin-bottom: 50px;
+
+        }
+    }
+
+}
+
+@media only screen and (max-width: 1300px) {
+    .hero {
+        :global(.introduction) {
+            h1 {
+                font-size: 4.5rem;
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: 1024px) {
+    .hero {
+        >div {
+            padding-top: 15vh;
+        }
+
+    }
+}
+
+@media only screen and (max-width: 768px) {
+
+    .whyReactNative {
+        flex-direction: column;
+        gap: 30px;
+
+        .img {
+            width: 100%;
+
+        }
+
+        .insights {
+            width: 100%;
+        }
+    }
+
+    .companies {
+        flex-direction: column;
+        gap: 25px;
+
+        h1 {
+            margin-bottom: 30px;
+        }
+
+        >div {
+            width: 100%;
+            flex-direction: row;
+            justify-content: space-around;
+            // gap: 20px;
+        }
+    }
+
+}
+
+html[data-theme="dark"] {
+    .companies {
+        img {
+            filter: invert(1) brightness(1.5);
+
+        }
+    }
+}

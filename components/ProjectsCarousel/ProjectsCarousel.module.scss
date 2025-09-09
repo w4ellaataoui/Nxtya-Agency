@@ -1,0 +1,213 @@
+.project {
+    //50vw gives more centered img
+    // width: 50vw;
+    // width: 80vw;
+    width: 60vw;
+    position: relative;
+    padding: 50px;
+    padding-top: 10vh;
+    background: var(--bg);
+
+    .infos {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        transform: translateY(-50%);
+        padding: 0 20px;
+        z-index: 2;
+
+        button {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            margin: -10px;
+            gap: 10px;
+            font-size: 1.6rem;
+            font-weight: 700;
+
+            &:hover {
+                background-color: rgba(150, 144, 162, .08);
+
+                svg {
+                    animation: iconMove ease-out 0.4s;
+                }
+            }
+
+            @keyframes iconMove {
+                0% {
+                    -webkit-transform: translateX(0);
+                    transform: translateX(0);
+                }
+
+                30% {
+                    opacity: 0;
+                }
+
+                31% {
+                    -webkit-transform: translateX(1.25rem);
+                    transform: translateX(1.25rem);
+                }
+
+                32% {
+                    -webkit-transform: translateX(-1.25rem);
+                    transform: translateX(-1.25rem);
+                }
+
+                84% {
+                    opacity: 1;
+                }
+
+                100% {
+                    -webkit-transform: translateX(0);
+                    transform: translateX(0);
+                }
+            }
+
+        }
+
+        .categories {
+            font-size: 1.6rem;
+            font-weight: 500;
+
+            a {
+                position: relative;
+                transition: all 0.3s;
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    width: 100%;
+                    height: 1px;
+                    background: var(--pink);
+                    top: 100%;
+                    left: 0;
+                    pointer-events: none;
+                    transform-origin: 100% 50%;
+                    transform: scale3d(0, 1, 1);
+                    transition: transform 0.3s;
+                }
+
+                &:hover {
+                    color: var(--pink);
+
+                    &::before {
+                        transform-origin: 0% 50%;
+                        transform: scale3d(1, 1, 1);
+                    }
+                }
+            }
+
+            span {
+                &:last-of-type {
+                    i {
+                        display: none;
+                    }
+                }
+
+            }
+
+
+        }
+
+        p {
+            font-size: 6.5rem;
+            font-weight: 700;
+        }
+    }
+
+    img {
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+        min-height: 750px;
+        padding: 0 5%;
+    }
+
+    &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 50%;
+        width: 50%;
+        background-image: -webkit-radial-gradient(1px 1px, circle, #c3bfca 1px, transparent 0);
+        background-image: -o-radial-gradient(1px 1px, circle, #c3bfca 1px, transparent 0);
+        background-image: radial-gradient(circle at 1px 1px, #c3bfca 1px, transparent 0);
+        -webkit-background-size: 20px 20px;
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 100%;
+        width: 50%;
+        background: linear-gradient(90deg, rgba(255, 255, 255, .85) 0%, rgba(255, 255, 255, 0) 100%);
+
+    }
+}
+
+.carouselControl {
+    padding: 50px 30px;
+    width: 60vw;
+    max-width: 100%;
+    margin: auto;
+    background: var(--bg);
+
+    .buttonsWrapper {
+        display: flex;
+        justify-content: flex-end;
+        gap: 20px;
+
+        span {
+            padding: 20px;
+            border-radius: 50%;
+            transition: all cubic-bezier(.645, .045, .355, 1) .4s;
+            cursor: pointer;
+
+            &:hover {
+                background-color: rgba(150, 144, 162, .08);
+            }
+        }
+
+        svg {
+            display: inline;
+            width: 18px;
+            height: 18px;
+
+            * {
+                fill: var(--text);
+
+            }
+        }
+    }
+
+}
+
+@media only screen and (max-width: 1200px) {
+    .project {
+        width: 80vw;
+    }
+
+    .carouselControl {
+        width: 80vw;
+    }
+}
+
+@media only screen and (max-width: 768px) {
+    .project {
+        width: 100vw;
+
+        img {
+            min-height: 350px;
+        }
+    }
+
+    .carouselControl {
+        width: 100vw;
+
+    }
+}

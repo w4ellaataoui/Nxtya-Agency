@@ -1,0 +1,159 @@
+.hero {
+    background: #CEE3DC;
+
+    >div {
+        padding-bottom: 3%;
+
+    }
+
+    :global(.introduction) {
+        h1 {
+
+            font-size: 5vw;
+            line-height: .9em;
+        }
+
+        h1,
+        p {
+            color: var(--dark-blue);
+        }
+
+        button {
+            background: #a8dadc;
+            color: var(--dark-blue);
+
+            svg {
+                * {
+                    stroke: var(--dark-blue);
+                }
+            }
+        }
+    }
+}
+
+.cards {
+    display: flex;
+
+    .card {
+        display: flex;
+        flex-direction: column;
+        width: 33.333%;
+        position: relative;
+        min-height: fit-content;
+        overflow: hidden;
+        min-height: 320px;
+
+        img {
+            height: 100%;
+            filter: brightness(0.5);
+            transition: all cubic-bezier(.645, .045, .355, 1) .4s;
+        }
+
+        .cardHeader {
+            position: absolute;
+            top: 0;
+            left: 0;
+            font-size: 3.6rem;
+            color: white;
+            padding: 30px;
+
+            h1 {
+                line-height: 1.15;
+                font-family: 'Playfair Display', serif;
+                font-weight: 700;
+
+                span {
+                    display: block;
+                    font-size: 1.5rem;
+                }
+            }
+        }
+
+        .cardDescription {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            color: white;
+            font-size: 1.6rem;
+            padding: 30px;
+        }
+
+        &:first-of-type {
+            background-color: #01192C;
+
+            img {
+                z-index: -1;
+            }
+        }
+
+        &:hover {
+            img {
+                transform: scale3d(1.06, 1.06, 1);
+            }
+        }
+    }
+}
+
+.cardsCommentary {
+    font-size: 1.8rem;
+    line-height: 1.6;
+}
+
+.showcase {
+
+    :global(.title) {
+        span {
+            color: var(--text);
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            margin-bottom: 50px;
+
+        }
+    }
+
+}
+
+.contact {
+
+    padding-bottom: 20px;
+
+    >div {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        flex-wrap: wrap;
+        gap: 20px;
+        border-bottom: 1px solid var(--gray);
+        padding-bottom: 10vh;
+    }
+}
+
+
+@media only screen and (max-width: 1024px) {
+    .hero {
+        :global(.introduction) {
+            h1 {
+
+                font-size: 4.4rem;
+
+            }
+        }
+    }
+
+}
+
+@media only screen and (max-width: 768px) {
+
+
+    .cards {
+        flex-wrap: wrap;
+
+        .card {
+            width: 100%;
+        }
+    }
+
+
+}
